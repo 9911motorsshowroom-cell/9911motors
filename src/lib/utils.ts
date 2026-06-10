@@ -5,19 +5,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatPrice(price: number, currency: "USD" | "MNT" = "USD") {
-  if (currency === "MNT") {
-    return new Intl.NumberFormat("mn-MN", {
+export function formatPrice(price: number, currency: "USD" | "MNT" = "MNT") {
+  if (currency === "USD") {
+    return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: "MNT",
+      currency: "USD",
       maximumFractionDigits: 0,
     }).format(price);
   }
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(price);
+  return `₮${new Intl.NumberFormat("en-US").format(price)}`;
 }
 
 export function formatMileage(mileage: number, locale: "en" | "mn" = "en") {

@@ -12,7 +12,7 @@ function parseVehicleInput(formData: FormData): VehicleFormInput {
     model: String(formData.get("model") ?? "").trim(),
     trim: String(formData.get("trim") ?? "").trim() || null,
     price: Number(formData.get("price") ?? 0),
-    currency: (formData.get("currency") as "USD" | "MNT") || "USD",
+    currency: (formData.get("currency") as "USD" | "MNT") || "MNT",
     year: Number(formData.get("year") ?? new Date().getFullYear()),
     mileage: Number(formData.get("mileage") ?? 0),
     color: String(formData.get("color") ?? "").trim(),

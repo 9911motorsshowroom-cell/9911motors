@@ -132,9 +132,9 @@ export function VehicleForm({ vehicle, action }: { vehicle?: Vehicle; action: Ac
           </div>
           <div>
             <label className={labelClass}>Currency</label>
-            <select name="currency" defaultValue={vehicle?.currency ?? "USD"} className={inputClass}>
+            <select name="currency" defaultValue={vehicle?.currency ?? "MNT"} className={inputClass}>
+              <option value="MNT">MNT (₮)</option>
               <option value="USD">USD</option>
-              <option value="MNT">MNT</option>
             </select>
           </div>
           <div>

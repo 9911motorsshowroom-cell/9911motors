@@ -11,6 +11,7 @@ import {
   STEERING_SIDES,
   TRANSMISSIONS,
 } from "@/lib/types";
+import { POPULAR_BRANDS, getModelsForBrand } from "@/lib/brand-models";
 
 interface Props {
   brands: string[];
@@ -136,32 +137,111 @@ export function InventoryFilters({ brands, countries }: Props) {
 
             <div>
               <label className={labelClass}>{t.inventory.brand}</label>
-              <select
-                value={values.brand}
-                onChange={(e) => update("brand", e.target.value)}
-                className={selectClass}
-              >
-                <option value="">{t.inventory.allBrands}</option>
-                {brands.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    update("brand", "");
+                    update("model", "");
+                  }}
+                  className={cn(
+                    "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                    values.brand === ""
+                      ? "border-gold bg-gold text-black"
+                      : "border-border hover:border-gold hover:text-gold"
+                  )}
+                >
+                  {t.inventory.allBrands}
+                </button>
+                {POPULAR_BRANDS.map(({ brand }) => (
+                  <button
+                    key={brand}
+                    type="button"
+                    onClick={() => {
+                      const next = values.brand === brand ? "" : brand;
+                      update("brand", next);
+                      update("model", "");
+                    }}
+                    className={cn(
+                      "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                      values.brand === brand
+                        ? "border-gold bg-gold text-black"
+                        : "border-border hover:border-gold hover:text-gold"
+                    )}
+                  >
+                    {brand}
+                  </button>
                 ))}
-              </select>
+              </div>
+
+              {brands.length > 0 && (
+                <div className="mt-2">
+                  <select
+                    value={POPULAR_BRANDS.some((b) => b.brand === values.brand) ? "" : values.brand}
+                    onChange={(e) => {
+                      update("brand", e.target.value);
+                      update("model", "");
+                    }}
+                    className={selectClass}
+                  >
+                    <option value="">{t.inventory.otherBrand}</option>
+                    {brands
+                      .filter((b) => !POPULAR_BRANDS.some((p) => p.brand === b))
+                      .map((b) => (
+                        <option key={b} value={b}>
+                          {b}
+                        </option>
+                      ))}
+                  </select>
+                </div>
+              )}
             </div>
 
             <div>
               <label className={labelClass}>{t.inventory.model}</label>
-              <input
-                type="text"
-                value={values.model}
-                onChange={(e) => update("model", e.target.value)}
-                className={selectClass}
-              />
+              {values.brand && getModelsForBrand(values.brand).length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => update("model", "")}
+                    className={cn(
+                      "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                      values.model === ""
+                        ? "border-gold bg-gold text-black"
+                        : "border-border hover:border-gold hover:text-gold"
+                    )}
+                  >
+                    {t.inventory.allBrands}
+                  </button>
+                  {getModelsForBrand(values.brand).map((model) => (
+                    <button
+                      key={model}
+                      type="button"
+                      onClick={() => update("model", values.model === model ? "" : model)}
+                      className={cn(
+                        "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                        values.model === model
+                          ? "border-gold bg-gold text-black"
+                          : "border-border hover:border-gold hover:text-gold"
+                      )}
+                    >
+                      {model}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <input
+                  type="text"
+                  value={values.model}
+                  onChange={(e) => update("model", e.target.value)}
+                  placeholder={values.brand ? "" : t.inventory.selectBrandFirst}
+                  className={selectClass}
+                />
+              )}
             </div>
 
             <div>
-              <label className={labelClass}>{t.inventory.priceRange} (USD)</label>
+              <label className={labelClass}>{t.inventory.priceRange} (₮)</label>
               <div className="flex gap-2">
                 <input
                   type="number"
