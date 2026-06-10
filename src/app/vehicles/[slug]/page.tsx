@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { getRelatedVehicles, getVehicleBySlug, getVehicles } from "@/lib/data";
+import { getRelatedVehicles, getVehicleBySlug } from "@/lib/data";
 import { VehicleGallery } from "@/components/vehicles/VehicleGallery";
 import { VehicleDetails } from "@/components/vehicles/VehicleDetails";
 import { RelatedVehicles } from "@/components/vehicles/RelatedVehicles";
 import { siteConfig } from "@/lib/config";
 
-export async function generateStaticParams() {
-  const { vehicles } = await getVehicles({ page: 1 });
-  return vehicles.map((v) => ({ slug: v.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
